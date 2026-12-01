@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Stage de pêche 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout concept: a sunny lake scene as the hero, then bright full-width colour bands (programme, games, contest, cause), and a sticky booking card beside a 4-step form. */
+:root{
+  --bg:#F2FAFD; --fg:#0A2A3B; --soft:#41606F; --card:#FFFFFF; --line:#CFE5EE;
+  --teal:#0C7C86; --deep:#0B3C5D; --sun:#FFC83D; --on-sun:#3A2A00;
+  --coral:#D9382E; --on-coral:#FFFFFF; --lime:#6CCB4A; --sky:#3DB9EE;
+  --scene-sky:#A9E1FA; --hero-a:#59C6F4; --hero-b:#CDF0FF; --water1:#1FA3C9; --water2:#0C7C9E; --water3:#0B5E86; --cloud:#FFFFFF;
+  --band-teal:#0C7C86; --on-band:#FFFFFF; --band-deep:#0B3C5D; --tint:#E3F4FA; --rod:#6B4A2B;
+  --shadow:0 10px 30px rgba(11,60,93,.14);
+  --f-display:'Fredoka','Trebuchet MS',system-ui,sans-serif; --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#071E2B; --fg:#EAF6FB; --soft:#A9C6D3; --card:#0D3045; --line:#1E4B65;
+  --teal:#35C1C9; --deep:#0B3C5D; --sun:#FFC83D; --on-sun:#2E2100;
+  --coral:#FF7062; --on-coral:#2B0905; --lime:#7BDC59; --sky:#52C6F5;
+  --scene-sky:#0F4A6E; --hero-a:#0B3C5D; --hero-b:#0A2A3F; --water1:#13729A; --water2:#0C5A7E; --water3:#08405E; --cloud:#2C5A76;
+  --band-teal:#0A5C66; --on-band:#F4FCFF; --band-deep:#0A2F49; --tint:#0B2B3D; --rod:#B88A58;
+  --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#071E2B; --fg:#EAF6FB; --soft:#A9C6D3; --card:#0D3045; --line:#1E4B65;
+  --teal:#35C1C9; --deep:#0B3C5D; --sun:#FFC83D; --on-sun:#2E2100;
+  --coral:#FF7062; --on-coral:#2B0905; --lime:#7BDC59; --sky:#52C6F5;
+  --scene-sky:#0F4A6E; --hero-a:#0B3C5D; --hero-b:#0A2A3F; --water1:#13729A; --water2:#0C5A7E; --water3:#08405E; --cloud:#2C5A76;
+  --band-teal:#0A5C66; --on-band:#F4FCFF; --band-deep:#0A2F49; --tint:#0B2B3D; --rod:#B88A58;
+  --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-block:0;padding-left:0;padding-right:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--band-deep)}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--f-display);font-weight:600;font-size:1.1rem;
+  padding:.85rem 1.5rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;min-height:48px}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn-coral{background:var(--coral);color:var(--on-coral);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn-sun{background:var(--sun);color:var(--on-sun);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn-ghost{background:transparent;color:var(--fg);border:2.5px solid currentColor}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--band-deep);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:700;font-size:1.15rem;text-decoration:none;color:#fff;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.nav a.l{color:#DDF1FA;text-decoration:none;font-weight:700;font-size:.95rem;padding:.4rem .2rem}
+.nav a.l:hover{color:var(--sun)}
+.nav .btn{padding:.5rem 1.1rem;font-size:1rem;min-height:42px}
+@media(max-width:760px){.nav a.l{display:none}}
+.theme-toggle{line-height:1;background:transparent;border:2px solid #7fb3cc;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,var(--hero-a),var(--hero-b));position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding-block:clamp(2rem,5vw,4rem) 2.4rem}
+.hero .copy{min-width:0}
+.date-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--sun);color:var(--on-sun);font-weight:800;padding:.4rem 1rem;border-radius:999px;transform:rotate(-2deg);margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.3rem);color:var(--deep)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1{color:#fff}}
+:root[data-theme="dark"] .hero h1{color:#fff}
+.hero .lead{font-size:1.2rem;max-width:34rem;margin-top:1.2rem;color:var(--fg);font-weight:600}
+.cta-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem;padding:0;list-style:none}
+.chips li{background:var(--card);color:var(--fg);padding:.4rem .9rem;border-radius:999px;font-weight:800;font-size:.92rem;box-shadow:0 3px 0 rgba(11,60,93,.12)}
+.scene{min-width:0;align-self:end}
+.scene svg{display:block;width:100%;height:auto;max-width:560px;margin-inline:auto;border-radius:36px;box-shadow:0 14px 0 rgba(11,60,93,.18)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* hero animation */
+.wv{animation:wave 9s linear infinite}
+.wv2{animation:wave 6s linear infinite reverse}
+@keyframes wave{to{transform:translateX(-520px)}}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(7px) rotate(4deg)}}
+.jump{animation:jump 7s ease-in-out infinite;opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes jump{
+ 0%,6%{opacity:0;transform:translate(0,40px) rotate(40deg)}
+ 10%{opacity:1}
+ 38%{transform:translate(70px,-70px) rotate(0)}
+ 66%{opacity:1;transform:translate(145px,40px) rotate(-40deg)}
+ 70%,100%{opacity:0;transform:translate(150px,50px) rotate(-45deg)}}
+.bub{animation:rise 5s ease-in infinite;opacity:0}
+.bub:nth-child(2){animation-delay:1.6s}.bub:nth-child(3){animation-delay:3.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-70px)}}
+.cloud{animation:drift 30s linear infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+.swim{position:relative;height:64px;overflow:hidden;background:var(--bg)}
+.swim svg{position:absolute;top:10px;width:64px;height:38px;animation:swimx 22s linear infinite}
+.swim svg:nth-child(2){top:24px;width:44px;animation-duration:30s;animation-delay:-9s}
+.swim svg:nth-child(3){top:6px;width:52px;animation-duration:26s;animation-delay:-17s}
+@keyframes swimx{from{transform:translateX(-90px)}to{transform:translateX(calc(100vw + 90px))}}
+
+/* BAND: matériel */
+.band-sun{background:var(--sun);color:var(--on-sun)}
+.band-sun .wrap{padding-block:2.6rem;display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center}
+.band-sun .big{font-family:var(--f-display);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.05}
+.band-sun p{font-weight:700;font-size:1.1rem;margin-top:.4rem;max-width:44rem}
+.badge-circle{width:92px;height:92px;border-radius:50%;background:var(--on-sun);color:var(--sun);display:grid;place-items:center;transform:rotate(-8deg)}
+.badge-circle svg{width:64px;height:40px}
+@media(max-width:560px){.band-sun .wrap{grid-template-columns:1fr}}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;padding:0;list-style:none}
+.steps3 li{background:rgba(255,255,255,.55);border-radius:18px;padding:.9rem 1.1rem;font-weight:800}
+.steps3 li span{display:block;font-family:var(--f-display);font-size:1.5rem}
+@media(max-width:700px){.steps3{grid-template-columns:1fr}}
+
+/* sections */
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+.sec-head{max-width:46rem;margin-bottom:2.2rem}
+.sec-head p{margin-top:.8rem;color:var(--soft);font-size:1.12rem}
+.eyebrow.t{color:var(--teal)}
+
+/* PROGRAMME */
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+@media(max-width:820px){.sessions{grid-template-columns:1fr}}
+.sess{background:var(--card);border-radius:26px;padding:1.6rem;box-shadow:var(--shadow);min-width:0;border-top:10px solid var(--sky)}
+.sess.s2{border-top-color:var(--coral)}
+.sess .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.sess .time{font-family:var(--f-display);font-weight:700;font-size:2.6rem;line-height:1}
+.sess .tag{background:var(--tint);padding:.3rem .8rem;border-radius:999px;font-weight:800;font-size:.85rem}
+.bar{display:flex;margin-top:1.4rem;border-radius:16px;overflow:hidden;height:64px;font-weight:800;font-size:.9rem}
+.bar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 .6rem;line-height:1.15}
+.bar .a{flex:2;background:var(--sky);color:#04283a}
+.bar .b{flex:1;background:var(--sun);color:var(--on-sun)}
+.ticks{display:flex;margin-top:.45rem;font-weight:800;font-size:.85rem;color:var(--soft)}
+.ticks span{flex:1}.ticks span:nth-child(2){flex:1;text-align:center}.ticks span:last-child{text-align:right;flex:0 0 auto}
+.sess ul{margin:1.2rem 0 0;padding-left:1.2rem;color:var(--soft)}
+.sess li{margin:.3rem 0}
+
+/* GAMES */
+.band-teal{background:var(--band-teal);color:var(--on-band)}
+.band-teal .sec-head p{color:#D5F4F6}
+.band-teal .eyebrow{color:var(--sun)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+@media(max-width:820px){.games{grid-template-columns:1fr}}
+.game{background:var(--card);color:var(--fg);border-radius:26px;overflow:hidden;min-width:0;box-shadow:0 12px 0 rgba(0,0,0,.14)}
+.game svg{display:block;width:100%;height:auto}
+.game .txt{padding:1.3rem 1.5rem 1.6rem}
+.game .txt p{color:var(--soft);margin-top:.5rem}
+.tgt-ring{transition:transform .3s}
+.lure1{animation:throw1 4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+@keyframes throw1{0%{transform:translate(-150px,-110px) rotate(-30deg) scale(1.6);opacity:0}8%{opacity:1}42%{transform:translate(0,0) rotate(0) scale(1)}48%{transform:translate(0,-10px) scale(1.05)}54%,88%{transform:translate(0,0) scale(1);opacity:1}100%{opacity:0}}
+.lure2{animation:throw2 4.4s ease-in infinite;transform-box:fill-box;transform-origin:center}
+@keyframes throw2{0%{transform:translate(160px,-120px) rotate(30deg) scale(1.6);opacity:0}8%{opacity:1}42%{transform:translate(0,0) rotate(0) scale(1)}54%,88%{transform:translate(0,0);opacity:1}100%{opacity:0}}
+.rip{transform-box:fill-box;transform-origin:center;animation:ripple 4.4s ease-out infinite;opacity:0}
+.rip.r2{animation-delay:.35s}
+@keyframes ripple{0%,40%{opacity:0;transform:scale(.4)}46%{opacity:.9}100%{opacity:0;transform:scale(1.7)}}
+
+/* CONTEST */
+.contest{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+@media(max-width:820px){.contest{grid-template-columns:1fr}}
+.contest .box{background:var(--band-deep);color:#fff;border-radius:32px;padding:clamp(1.6rem,4vw,3rem);position:relative;overflow:hidden}
+.contest .box h2{color:var(--sun)}
+.contest .box p{margin-top:1rem;font-size:1.15rem;color:#DDF1FA;max-width:34rem}
+.contest .trophy{display:grid;place-items:center}
+.contest .trophy svg{width:min(100%,300px);height:auto;animation:wobble 4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lots{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.lots span{background:var(--sun);color:var(--on-sun);font-weight:800;border-radius:999px;padding:.35rem .9rem}
+
+/* CAUSE */
+.cause{background:var(--tint);border-radius:32px;padding:clamp(1.6rem,4vw,3rem);display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center}
+.cause .ico{width:84px;height:84px;border-radius:24px;background:var(--lime);color:#0b2a14;display:grid;place-items:center;transform:rotate(-6deg)}
+.cause .ico svg{width:48px;height:48px}
+.cause p{color:var(--soft);margin-top:.6rem;max-width:46rem}
+.cause strong{color:var(--fg)}
+@media(max-width:560px){.cause{grid-template-columns:1fr}}
+
+/* BOOKING */
+.book{background:linear-gradient(180deg,var(--bg),var(--tint))}
+.book-grid{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start}
+@media(max-width:940px){.book-grid{grid-template-columns:1fr}}
+form{min-width:0}
+.step{background:var(--card);border-radius:26px;padding:1.5rem;box-shadow:var(--shadow);margin-bottom:1.2rem}
+.step h3{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.step h3 .n{width:38px;height:38px;border-radius:50%;background:var(--coral);color:var(--on-coral);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:560px){.choices{grid-template-columns:1fr}}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.opt{display:block;border:3px solid var(--line);border-radius:20px;padding:1rem 1.1rem;cursor:pointer;background:var(--bg);transition:transform .15s,border-color .15s,background .15s;height:100%}
+.opt:hover{transform:translateY(-2px)}
+.opt .big{font-family:var(--f-display);font-weight:700;font-size:1.7rem;line-height:1.1;display:block}
+.opt .sm{display:block;color:var(--soft);font-weight:700;font-size:.92rem;margin-top:.2rem}
+.opt .pr{display:inline-block;margin-top:.5rem;background:var(--sun);color:var(--on-sun);font-weight:800;border-radius:999px;padding:.15rem .7rem}
+.choices input:checked + .opt{border-color:var(--coral);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 25%,transparent)}
+.choices input:focus-visible + .opt{outline:3px solid var(--sun);outline-offset:3px}
+.stepper{display:flex;align-items:center;gap:1rem}
+.stepper button{width:54px;height:54px;border-radius:50%;border:0;background:var(--sky);color:#04283a;font-size:2rem;font-weight:800;cursor:pointer;line-height:1}
+.stepper button:hover{transform:scale(1.06)}
+.stepper output{font-family:var(--f-display);font-weight:700;font-size:2.6rem;min-width:2.2ch;text-align:center}
+.stepper .hint{color:var(--soft);font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field.full{grid-column:1/-1}
+label.lb{font-weight:800;font-size:.92rem}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;color:var(--fg);background:var(--bg);border:2.5px solid var(--line);border-radius:14px;padding:.7rem .9rem;width:100%;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+.err{color:var(--coral);font-weight:800;font-size:.9rem;min-height:1.2em}
+.note{color:var(--soft);font-size:.92rem}
+
+.summary{position:sticky;top:84px;background:var(--band-deep);color:#fff;border-radius:28px;padding:1.5rem;box-shadow:var(--shadow);min-width:0}
+.summary h3{color:var(--sun);margin-bottom:1rem}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1rem}
+.summary dt{color:#A9D3E6;font-weight:700}
+.summary dd{margin:0;font-weight:800;text-align:right}
+.total{margin-top:1.2rem;border-top:2px dashed #3b7194;padding-top:1rem;display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-family:var(--f-display);font-size:2.8rem;color:var(--sun);line-height:1}
+.perp{color:#A9D3E6;font-weight:700;font-size:.9rem;text-align:right}
+.summary .btn{width:100%;margin-top:1.2rem}
+.summary .fine{margin-top:.9rem;font-size:.85rem;color:#A9D3E6}
+@media(max-width:940px){.summary{position:static;order:-1}}
+
+.result{background:var(--card);border-radius:26px;padding:1.6rem;box-shadow:var(--shadow);border:4px solid var(--lime);margin-top:1.2rem}
+.result h3{margin-bottom:.6rem}
+.result .addr{font-family:var(--f-display);font-weight:600;font-size:1.2rem;background:var(--tint);padding:.5rem .9rem;border-radius:12px;display:inline-block;user-select:all;word-break:break-all}
+.result textarea{min-height:230px;font-size:.95rem;margin-top:.9rem}
+.result .row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+.warn{background:color-mix(in srgb,var(--sun) 30%,transparent);border-radius:14px;padding:.8rem 1rem;font-weight:700;margin-top:.9rem}
+
+footer{background:var(--band-deep);color:#DDF1FA;padding-block:2.6rem;padding-bottom:calc(2.6rem + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+footer .mail{font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--sun);user-select:all;word-break:break-all}
+footer small{display:block;margin-top:.6rem;color:#A9D3E6}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.jump{opacity:1;transform:translate(70px,-60px)}.lure1,.lure2{opacity:1}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fish" viewBox="0 0 100 60">
+      <path d="M10 30C25 6 62 6 80 30 62 54 25 54 10 30Z" fill="currentColor"/>
+      <path d="M78 30 98 12v36Z" fill="currentColor"/>
+      <path d="M36 12c8-6 18-6 24-2-4 4-14 6-24 2Z" fill="#000" opacity=".15"/>
+      <path d="M28 40c14 8 30 6 44-4-10 14-32 18-44 4Z" fill="#fff" opacity=".35"/>
+      <circle cx="26" cy="27" r="5" fill="#fff"/><circle cx="25" cy="27" r="2.4" fill="#10222c"/>
+    </symbol>
+    <symbol id="hook" viewBox="0 0 48 48">
+      <path d="M26 4v26a8 8 0 1 1-8-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path d="M13 17l5 5 5-5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 100 60" style="color:var(--sun);width:44px"><use href="#fish"/></svg>Stage de pêche</a>
+    <a class="l" href="#programme">Programme</a>
+    <a class="l" href="#animations">Animations</a>
+    <a class="l" href="#concours">Concours</a>
+    <a class="btn btn-coral" href="#inscription">S'inscrire</a>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Changer de thème clair ou sombre" title="Clair / sombre">◐</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <span class="date-pill">📅 Samedi 3 avril 2027</span>
+      <h1>Viens pêcher, <em>on s'occupe du reste&nbsp;!</em></h1>
+      <p class="lead">Un stage de pêche de 3 heures entre amis ou en famille, des jeux d'adresse en spinning et en casting, et un mini concours avec des lots à gagner. Tout le matériel est prêté.</p>
+      <div class="cta-row">
+        <a class="btn btn-coral" href="#inscription">Je réserve ma canne 🎣</a>
+        <a class="btn btn-ghost" href="#programme">Voir le programme</a>
+      </div>
+      <ul class="chips">
+        <li>2 séances</li><li>20 cannes par séance</li><li>Dès 15 €</li><li>Matériel prêté</li>
+      </ul>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 520 440">
+        <rect width="520" height="440" style="fill:var(--scene-sky)"/><circle cx="415" cy="86" r="78" fill="#FFC83D" opacity=".28"/>
+        <circle cx="415" cy="86" r="50" fill="#FFC83D"/>
+        <g class="cloud"><rect x="40" y="60" width="120" height="30" rx="15" style="fill:var(--cloud)" opacity=".9"/><rect x="70" y="44" width="62" height="34" rx="17" style="fill:var(--cloud)" opacity=".9"/></g>
+        <g class="cloud" style="animation-duration:42s"><rect x="250" y="130" width="90" height="24" rx="12" style="fill:var(--cloud)" opacity=".8"/><rect x="272" y="116" width="44" height="26" rx="13" style="fill:var(--cloud)" opacity=".8"/></g>
+        <rect x="0" y="250" width="520" height="190" style="fill:var(--water1)"/>
+        <g class="wv"><path d="M0 250Q32.5 234 65 250T130 250T195 250T260 250T325 250T390 250T455 250T520 250T585 250T650 250T715 250T780 250T845 250T910 250T975 250T1040 250V440H0Z" style="fill:var(--water1)"/></g>
+        <g class="bub"><circle cx="300" cy="360" r="5" fill="#fff" opacity=".7"/></g>
+        <g class="bub"><circle cx="360" cy="390" r="4" fill="#fff" opacity=".7"/></g>
+        <g class="bub"><circle cx="230" cy="380" r="6" fill="#fff" opacity=".7"/></g>
+        <g class="jump"><use href="#fish" width="96" height="58" x="130" y="250" style="color:#FF7A3D"/></g>
+        <g class="bob">
+          <path d="M330 222V240" stroke="#10222c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="330" cy="258" r="16" fill="#fff"/>
+          <path d="M314 258a16 16 0 0 1 32 0Z" fill="#E8483C"/>
+        </g>
+        <g class="wv2"><path d="M0 268Q32.5 254 65 268T130 268T195 268T260 268T325 268T390 268T455 268T520 268T585 268T650 268T715 268T780 268T845 268T910 268T975 268T1040 268V440H0Z" style="fill:var(--water2)"/></g>
+        <path d="M0 330Q60 312 130 330T260 330T390 330T520 330V440H0Z" style="fill:var(--water3)"/>
+        <path d="M122 62Q250 46 330 222" fill="none" stroke="#10222c" stroke-width="1.6" opacity=".7"/>
+        <path d="M28 436 126 60" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--rod)"/>
+        <circle cx="126" cy="60" r="5" fill="#10222c"/>
+        <rect x="26" y="372" width="22" height="64" rx="8" transform="rotate(14 37 404)" fill="#E8483C"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="swim" aria-hidden="true">
+  <svg viewBox="0 0 100 60" style="color:#FF7A3D"><use href="#fish"/></svg>
+  <svg viewBox="0 0 100 60" style="color:var(--sky)"><use href="#fish"/></svg>
+  <svg viewBox="0 0 100 60" style="color:var(--lime)"><use href="#fish"/></svg>
+</div>
+
+<div class="band-sun">
+  <div class="wrap">
+    <div class="badge-circle" aria-hidden="true"><svg viewBox="0 0 100 60" style="color:var(--sun)"><use href="#fish"/></svg></div>
+    <div>
+      <div class="big">Tout le matériel est prêté.</div>
+      <p>Cannes et équipement : on fournit l'ensemble du matériel. Tu n'as rien à acheter ni à apporter pour pêcher.</p>
+      <ul class="steps3">
+        <li><span>1. Tu réserves</span>en quelques clics, ci-dessous</li>
+        <li><span>2. Tu paies</span>le tarif de ta formule</li>
+        <li><span>3. Tu viens</span>et tu profites, c'est tout !</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow t">Le programme</span>
+      <h2>Deux séances de 3 heures, choisis la tienne</h2>
+      <p>Chaque séance suit le même déroulé : de la pêche et des animations, puis la dernière heure entièrement dédiée au mini concours.</p>
+    </div>
+    <div class="sessions">
+      <article class="sess">
+        <div class="top"><div class="time">13h – 16h</div><span class="tag">Séance 1 · l'après-midi</span></div>
+        <div class="bar"><div class="a">Pêche + jeux de précision</div><div class="b">Mini concours</div></div>
+        <div class="ticks"><span>13h</span><span>15h</span><span>16h</span></div>
+        <ul><li>13h – 15h : pêche et animations sur cible</li><li>15h – 16h : mini concours, remise des lots</li><li>20 cannes disponibles</li></ul>
+      </article>
+      <article class="sess s2">
+        <div class="top"><div class="time">16h – 19h</div><span class="tag">Séance 2 · fin de journée</span></div>
+        <div class="bar"><div class="a">Pêche + jeux de précision</div><div class="b">Mini concours</div></div>
+        <div class="ticks"><span>16h</span><span>18h</span><span>19h</span></div>
+        <ul><li>16h – 18h : pêche et animations sur cible</li><li>18h – 19h : mini concours, remise des lots</li><li>20 cannes disponibles</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="animations" class="band-teal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Les animations</span>
+      <h2>Entraîne ta visée avant de pêcher</h2>
+      <p>Pendant la séance, des jeux de précision te font lancer ta ligne sur une cible. Deux techniques à essayer, pour les débutants comme pour les habitués.</p>
+    </div>
+    <div class="games">
+      <article class="game">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Un leurre atterrit au centre d'une cible">
+          <rect width="400" height="240" fill="#BDE9FA"/>
+          <rect y="170" width="400" height="70" fill="#7BCB5A"/>
+          <ellipse cx="260" cy="190" rx="86" ry="18" fill="#000" opacity=".12"/>
+          <g transform="translate(260 150)">
+            <circle r="74" fill="#fff"/><circle r="74" fill="none" stroke="#E8483C" stroke-width="3"/>
+            <circle r="58" fill="#E8483C"/><circle r="42" fill="#fff"/><circle r="27" fill="#3DB9EE"/><circle r="13" fill="#FFC83D"/>
+          </g>
+          <g transform="translate(260 150)"><g class="lure1">
+            <ellipse rx="14" ry="6" fill="#FF7A3D"/><path d="M14 0l9-6v12Z" fill="#FF7A3D"/><circle cx="-7" cy="-1" r="2" fill="#10222c"/><path d="M-14 0-22 -4" stroke="#10222c" stroke-width="2"/>
+          </g></g>
+        </svg>
+        <div class="txt"><h3>Lancer en spinning sur cible</h3><p>Vise le centre de la cible avec une canne spinning. Une bonne façon d'apprendre à contrôler ton lancer en s'amusant.</p></div>
+      </article>
+      <article class="game">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Un leurre tombe au centre d'une cible flottante sur l'eau">
+          <rect width="400" height="240" fill="#BDE9FA"/>
+          <rect y="110" width="400" height="130" fill="#1FA3C9"/>
+          <path d="M0 126Q25 116 50 126T100 126T150 126T200 126T250 126T300 126T350 126T400 126" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
+          <g transform="translate(140 165)">
+            <ellipse class="rip" rx="80" ry="22" fill="none" stroke="#fff" stroke-width="3"/>
+            <ellipse class="rip r2" rx="80" ry="22" fill="none" stroke="#fff" stroke-width="3"/>
+            <ellipse rx="70" ry="20" fill="#fff"/><ellipse rx="54" ry="15" fill="#E8483C"/><ellipse rx="38" ry="10.5" fill="#fff"/><ellipse rx="24" ry="6.5" fill="#3DB9EE"/><ellipse rx="10" ry="3.2" fill="#FFC83D"/>
+          </g>
+          <g transform="translate(140 165)"><g class="lure2">
+            <ellipse rx="14" ry="6" fill="#B6F25C"/><path d="M14 0l9-6v12Z" fill="#B6F25C"/><circle cx="-7" cy="-1" r="2" fill="#10222c"/>
+          </g></g>
+        </svg>
+        <div class="txt"><h3>Lancer en casting sur cible</h3><p>Place ton leurre sur une cible posée sur l'eau avec une canne casting. Concentration et précision au programme.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="concours">
+  <div class="wrap contest">
+    <div class="box">
+      <span class="eyebrow" style="color:#A9D3E6">La dernière heure</span>
+      <h2>Le mini concours de pêche</h2>
+      <p>Pour finir chaque séance, tout le monde pêche pour le concours. Les gagnants repartent avec des lots.</p>
+      <div class="lots"><span>🏆 Des lots à gagner</span><span>🎉 Pour les gagnants</span></div>
+    </div>
+    <div class="trophy" aria-hidden="true">
+      <svg viewBox="0 0 200 220">
+        <path d="M60 30h80v50a40 40 0 0 1-80 0Z" fill="#FFC83D"/>
+        <path d="M60 44H32c0 30 12 46 34 50M140 44h28c0 30-12 46-34 50" fill="none" stroke="#FFC83D" stroke-width="12" stroke-linecap="round"/>
+        <rect x="90" y="120" width="20" height="36" fill="#E5A91A"/>
+        <rect x="60" y="156" width="80" height="18" rx="6" fill="#FFC83D"/>
+        <rect x="48" y="174" width="104" height="26" rx="8" fill="#E8483C"/>
+        <use href="#fish" x="76" y="42" width="48" height="29" style="color:#FF7A3D"/>
+        <path d="M82 36l4-8 4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5Z" fill="#fff" opacity=".0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cause">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 23-18 23Z"/></svg></div>
+      <div>
+        <span class="eyebrow t">Pourquoi ce stage ?</span>
+        <h2 style="font-size:clamp(1.7rem,3.6vw,2.4rem);margin-top:.3rem">Ton inscription finance un projet étudiant</h2>
+        <p>Cet événement finance <strong>« En route vers l'innovation »</strong>, un projet tutoré mené par des étudiants du <strong>département GEA de l'IUT de Brive-la-Gaillarde</strong>. En t'inscrivant, tu passes un bon moment et tu les aides à le réaliser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inscription" class="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow t">Inscription</span>
+      <h2>Réserve ta place en 4 étapes</h2>
+      <p>Choisis ta séance et ta formule, remplis tes coordonnées : ton inscription est transmise directement à l'équipe du projet.</p>
+    </div>
+
+    <div class="book-grid">
+      <form id="form" novalidate>
+        <div class="step">
+          <h3><span class="n">1</span>Quelle séance ?</h3>
+          <div class="choices" role="radiogroup" aria-label="Séance">
+            <input type="radio" name="seance" id="s1" value="13h – 16h" checked>
+            <label class="opt" for="s1"><span class="big">13h – 16h</span><span class="sm">Séance de l'après-midi · 20 cannes</span></label>
+            <input type="radio" name="seance" id="s2" value="16h – 19h">
+            <label class="opt" for="s2"><span class="big">16h – 19h</span><span class="sm">Séance de fin de journée · 20 cannes</span></label>
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">2</span>Quelle formule ?</h3>
+          <div class="choices" role="radiogroup" aria-label="Formule">
+            <input type="radio" name="formule" id="f1" value="solo" checked>
+            <label class="opt" for="f1"><span class="big">1 canne = 1 personne</span><span class="sm">Chacun sa canne</span><span class="pr">15 € la séance</span></label>
+            <input type="radio" name="formule" id="f2" value="duo">
+            <label class="opt" for="f2"><span class="big">1 canne = 2 personnes</span><span class="sm">On partage, soit 10 € par personne</span><span class="pr">20 € la séance</span></label>
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">3</span>Combien de cannes ?</h3>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="Une canne de moins">−</button>
+            <output id="count" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="Une canne de plus">+</button>
+            <span class="hint" id="countHint">= 1 personne</span>
+          </div>
+          <p class="note" style="margin-top:.8rem">Jusqu'à 10 cannes par inscription. Il y a 20 cannes par séance, les places sont limitées.</p>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">4</span>Tes coordonnées</h3>
+          <div class="fields">
+            <div class="field"><label class="lb" for="prenom">Prénom</label><input type="text" id="prenom" autocomplete="given-name" required><div class="err" id="e-prenom"></div></div>
+            <div class="field"><label class="lb" for="nom">Nom</label><input type="text" id="nom" autocomplete="family-name" required><div class="err" id="e-nom"></div></div>
+            <div class="field"><label class="lb" for="email">Email</label><input type="email" id="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
+            <div class="field"><label class="lb" for="tel">Téléphone</label><input type="tel" id="tel" autocomplete="tel" required><div class="err" id="e-tel"></div></div>
+            <div class="field full"><label class="lb" for="noms">Qui participe ? <span class="note">(un prénom par ligne, toi compris)</span></label><textarea id="noms" placeholder="Camille&#10;Léo"></textarea><div class="err" id="e-noms"></div></div>
+            <div class="field full"><label class="lb" for="msg">Un message ? <span class="note">(facultatif)</span></label><input type="text" id="msg" placeholder="Âge des enfants, question, remarque…"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-coral" type="submit" id="submitBtn" style="width:100%;font-size:1.25rem">Valider mon inscription 🎣</button>
+
+        <div class="result" id="done" hidden role="status">
+          <h3>✅ Inscription enregistrée</h3>
+          <p id="doneTxt"></p>
+        </div>
+
+        <div class="result" id="result" hidden style="border-color:var(--sun)">
+          <h3>L'envoi automatique n'a pas abouti : envoie ce message toi-même</h3>
+          <p>Ton inscription est enregistrée quand l'email est envoyé à l'adresse du projet :</p>
+          <p style="margin-top:.6rem"><span class="addr" id="addr">projet.innovation.geabrive@gmail.com</span></p>
+          <textarea id="mailBody" readonly aria-label="Texte de l'email d'inscription"></textarea>
+          <div class="row">
+            <a class="btn btn-coral" id="mailto" href="#">✉️ Ouvrir mon application mail</a>
+            <button class="btn btn-ghost" type="button" id="copyAll">Copier le message</button>
+            <button class="btn btn-ghost" type="button" id="copyAddr">Copier l'adresse</button>
+          </div>
+          <div class="warn" id="copyMsg" hidden></div>
+          <p class="note" style="margin-top:1rem">Si ton application mail ne s'ouvre pas, copie l'adresse et le message, puis envoie-les depuis ta messagerie. L'équipe te répond pour confirmer ta place.</p>
+        </div>
+      </form>
+
+      <aside class="summary" aria-label="Récapitulatif">
+        <h3>Ton récapitulatif</h3>
+        <dl>
+          <dt>Date</dt><dd>Sam. 3 avril 2027</dd>
+          <dt>Séance</dt><dd id="sSeance">13h – 16h</dd>
+          <dt>Formule</dt><dd id="sFormule">1 canne = 1 personne</dd>
+          <dt>Cannes</dt><dd id="sCannes">1</dd>
+          <dt>Personnes</dt><dd id="sPers">1</dd>
+        </dl>
+        <div class="total"><span>Total</span><b id="sTotal">15 €</b></div>
+        <div class="perp" id="sPer">soit 15 € par personne</div>
+        <a class="btn btn-sun" href="#form" id="goForm" style="display:none"></a>
+        <p class="fine">Matériel prêté : tu n'as qu'à payer et venir.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div style="font-family:var(--f-display);font-size:1.5rem;font-weight:700;color:#fff">Stage de pêche · 3 avril 2027</div>
+      <small>Au profit du projet tutoré « En route vers l'innovation » · IUT de Brive-la-Gaillarde, département GEA</small>
+    </div>
+    <div>
+      <div style="font-weight:800">Une question ? Écris-nous</div>
+      <div class="mail">projet.innovation.geabrive@gmail.com</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var TO="projet.innovation.geabrive@gmail.com";
+  var ENDPOINT="https://formsubmit.co/ajax/"+TO;
+  var $=function(id){return document.getElementById(id)};
+  var count=1;
+  function formule(){return document.querySelector('input[name="formule"]:checked').value}
+  function seance(){return document.querySelector('input[name="seance"]:checked').value}
+  function calc(){
+    var duo=formule()==="duo", c=count, pers=duo?c*2:c, total=c*(duo?20:15);
+    return {duo:duo,c:c,pers:pers,total:total,per:total/pers};
+  }
+  function eur(n){return (Math.round(n*100)/100).toString().replace(".",",")+" €"}
+  function plural(n,a,b){return n+" "+(n>1?b:a)}
+  function render(){
+    var k=calc();
+    $("count").textContent=k.c;
+    $("countHint").textContent="= "+plural(k.pers,"personne","personnes");
+    $("sSeance").textContent=seance();
+    $("sFormule").textContent=k.duo?"1 canne = 2 personnes":"1 canne = 1 personne";
+    $("sCannes").textContent=k.c;
+    $("sPers").textContent=k.pers;
+    $("sTotal").textContent=eur(k.total);
+    $("sPer").textContent="soit "+eur(k.per)+" par personne";
+  }
+  $("minus").addEventListener("click",function(){count=Math.max(1,count-1);render()});
+  $("plus").addEventListener("click",function(){count=Math.min(10,count+1);render()});
+  document.querySelectorAll('input[name="formule"],input[name="seance"]').forEach(function(i){i.addEventListener("change",render)});
+  render();
+
+  function setErr(id,msg){$("e-"+id).textContent=msg||""}
+  function lines(){return $("noms").value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean)}
+  function buildMail(){
+    var k=calc();
+    var subject="Inscription stage de pêche du 3 avril 2027 – séance "+seance()+" – "+plural(k.c,"canne","cannes")+" ("+plural(k.pers,"personne","personnes")+")";
+    var body=[
+      "Bonjour,","",
+      "Je souhaite m'inscrire au stage de pêche du samedi 3 avril 2027 (projet « En route vers l'innovation »).","",
+      "• Séance : "+seance(),
+      "• Formule : "+(k.duo?"1 canne pour 2 personnes (20 € la canne)":"1 canne pour 1 personne (15 € la canne)"),
+      "• Nombre de cannes : "+k.c,
+      "• Nombre de personnes : "+k.pers,
+      "• Total à régler : "+eur(k.total),"",
+      "Participants :"].concat(lines().map(function(n){return "  - "+n})).concat([
+      "","Contact :",
+      "• Nom : "+$("prenom").value.trim()+" "+$("nom").value.trim(),
+      "• Email : "+$("email").value.trim(),
+      "• Téléphone : "+$("tel").value.trim()]);
+    if($("msg").value.trim()){body.push("","Message : "+$("msg").value.trim())}
+    body.push("","Merci et à bientôt au bord de l'eau !",$("prenom").value.trim());
+    return {subject:subject,body:body.join("\n")};
+  }
+  $("form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var ok=true,k=calc(),first=null;
+    function need(id,cond,msg){setErr(id,cond?"":msg);if(!cond){ok=false;if(!first)first=$(id)}}
+    need("prenom",$("prenom").value.trim().length>0,"Indique ton prénom.");
+    need("nom",$("nom").value.trim().length>0,"Indique ton nom.");
+    need("email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim()),"Entre une adresse email valide.");
+    need("tel",$("tel").value.replace(/\D/g,"").length>=10,"Entre un numéro à 10 chiffres.");
+    var n=lines().length;
+    need("noms",n===k.pers,n===0?"Indique le prénom de chaque participant.":"Tu as "+plural(n,"prénom","prénoms")+" pour "+plural(k.pers,"personne","personnes")+".");
+    if(!ok){first.focus();return}
+    var m=buildMail();
+    $("mailBody").value=m.body;
+    $("mailto").href="mailto:"+TO+"?subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(m.body).replace(/%0A/g,"%0D%0A");
+    $("copyMsg").hidden=true;
+    $("done").hidden=true;$("result").hidden=true;
+    var btn=$("submitBtn"),label=btn.textContent;
+    btn.disabled=true;btn.textContent="Envoi en cours…";
+    var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},12000);
+    fetch(ENDPOINT,{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:m.subject,_template:"box",_captcha:"false",
+        _autoresponse:"Bonjour "+$("prenom").value.trim()+", ton inscription au stage de pêche du 3 avril 2027 (séance "+seance()+") est bien enregistrée. Récapitulatif : "+plural(k.c,"canne","cannes")+", "+plural(k.pers,"personne","personnes")+", "+eur(k.total)+". L'équipe du projet te recontacte pour la suite.",
+        name:$("prenom").value.trim()+" "+$("nom").value.trim(),email:$("email").value.trim(),
+        "Séance":seance(),"Formule":k.duo?"1 canne pour 2 personnes (20 €)":"1 canne pour 1 personne (15 €)",
+        "Cannes":String(k.c),"Personnes":String(k.pers),"Total":eur(k.total),
+        "Participants":lines().join(", "),"Téléphone":$("tel").value.trim(),"Message":$("msg").value.trim()||"-"})
+    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})}).then(function(x){
+      if(!x.ok||!(x.d.success===true||x.d.success==="true"))throw new Error("refused");
+      $("doneTxt").textContent="Merci "+$("prenom").value.trim()+" ! Ta demande ("+plural(k.c,"canne","cannes")+", "+plural(k.pers,"personne","personnes")+", séance "+seance()+", "+eur(k.total)+") a bien été transmise à l'équipe du projet. Un email de confirmation est envoyé à "+$("email").value.trim()+".";
+      $("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"center"});
+    }).catch(function(){
+      $("result").hidden=false;$("result").scrollIntoView({behavior:"smooth",block:"center"});
+    }).then(function(){clearTimeout(timer);btn.disabled=false;btn.textContent=label});
+  });
+  function copy(text,label){
+    var show=function(t){var el=$("copyMsg");el.textContent=t;el.hidden=false};
+    var fallback=function(){
+      var ta=$("mailBody");
+      if(label==="L'adresse"){var r=document.createRange();r.selectNodeContents($("addr"));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+      else{ta.focus();ta.select()}
+      show("Copie bloquée par ton navigateur : le texte est sélectionné, fais « Copier » (Ctrl+C ou ⌘C).");
+    };
+    try{navigator.clipboard.writeText(text).then(function(){show("✔ "+label+" copié.")},fallback)}catch(e){fallback()}
+  }
+  $("copyAll").addEventListener("click",function(){copy("À : "+TO+"\nObjet : "+buildMail().subject+"\n\n"+$("mailBody").value,"Le message")});
+  $("copyAddr").addEventListener("click",function(){copy(TO,"L'adresse")});
+
+  // theme toggle
+  $("themeBtn").addEventListener("click",function(){
+    var r=document.documentElement,cur=r.getAttribute("data-theme");
+    if(!cur)cur=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+    r.setAttribute("data-theme",cur==="dark"?"light":"dark");
+  });
+})();
+</script>
+
+</body></html>
